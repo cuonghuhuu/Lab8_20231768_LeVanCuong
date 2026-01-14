@@ -1,0 +1,12 @@
+Trong bài lab này, em đã tạo một số index để tối ưu các truy vấn có điều kiện lọc dữ liệu.
+
+Cụ thể, em tạo index idx_loans_status_due trên bảng loans với hai cột (status, due_date).
+Index này giúp tăng tốc truy vấn Q4 và Q8 khi lọc các phiếu mượn đang BORROWED và quá hạn.
+
+Trước khi tạo index, khi chạy EXPLAIN, MySQL sử dụng kiểu ALL và phải quét toàn bộ bảng loans,
+số dòng ước lượng (rows) khá lớn.
+
+Sau khi tạo index, EXPLAIN cho thấy MySQL đã sử dụng index vừa tạo,
+kiểu truy vấn tốt hơn và số dòng cần quét giảm đáng kể.
+
+Nhờ đó, hiệu năng truy vấn được cải thiện rõ rệt.
